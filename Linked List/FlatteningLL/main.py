@@ -8,19 +8,19 @@ class Solution:
         dummy=Node(-1)
         temp=dummy
         while l1 and l2:
-            if l1.data<l2.data:
+            if l1.data<=l2.data:
                 temp.child=l1
-                temp=l1
                 l1=l1.child
             else:
                 temp.child=l2
-                temp=l2
                 l2=l2.child
+            temp=temp.child
             temp.next=None
-        if l1:
-            temp.child=l1
-        else:
-            temp.child=l2
+        remaining=l1 if l1 else l2
+        temp.child=remaining
+        while remaining:
+            remaining.next=None
+            remaining=remaining.child
         return dummy.child
     def flatten_ll(self, head):
         if head is None or head.next is None:
@@ -36,26 +36,31 @@ class Solution:
         while head:
             print(head.data, end=" ")
             if head.child:
-                print("-> ", end="")
+                print("-> ", end=" ")
                 self.print_original_ll(head.child, depth+1)
             if head.next:
                 print()
-                print("| "*depth, end="")
+                print("|"*depth, end="")
             head=head.next
 
 if __name__=="__main__":
     sol=Solution()
     head = Node(5)
     head.child = Node(14)
+
     head.next = Node(10)
     head.next.child = Node(4)
+
     head.next.next = Node(12)
     head.next.next.child = Node(20)
     head.next.next.child.child = Node(13)
+
     head.next.next.next = Node(7)
     head.next.next.next.child = Node(17)
     print("Original Linked List:")
     sol.print_original_ll(head)
     flattened=sol.flatten_ll(head)
-    print("\nFlattened Linked List:")
+    print("\nFlattended Linked List:")
     sol.print_ll(flattened)
+            
+    

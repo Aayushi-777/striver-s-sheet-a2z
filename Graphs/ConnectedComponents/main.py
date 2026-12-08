@@ -1,27 +1,24 @@
-from collections import deque
 class Solution:
-    def count_components(self, V, edges):
-        adj=[[] for i in range(V)]
+    def find_number_of_components(self, edges, V):
+        adj=[[] for _ in range(V)]
         for u, v in edges:
             adj[u].append(v)
             adj[v].append(u)
         visited=[False]*V
         count=0
+        def dfs(node):
+            visited[node]=True
+            for neighbour in adj[node]:
+                if not visited[neighbour]:
+                    dfs(neighbour)
         for i in range(V):
             if not visited[i]:
                 count+=1
-                queue=deque([i])
-                visited[i]=True
-                while queue:
-                    node=queue.popleft()
-                    for j in adj[node]:
-                        if not visited[j]:
-                            visited[j]=True
-                            queue.append(j)
+                dfs(i)
         return count
+
 if __name__=="__main__":
     sol=Solution()
-    V=5
-    edges=[[0, 1], [1, 2], [3, 4]]
-    count=sol.count_components(V, edges)
-    print(f"The number of connected components: {count}")
+    V=7
+    edges=[[0, 1], [1, 2], [2, 3], [4, 5]]
+    print(sol.find_number_of_components(edges, V))
