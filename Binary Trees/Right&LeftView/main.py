@@ -1,4 +1,4 @@
-class Node:
+class TreeNode:
     def __init__(self, data):
         self.data=data
         self.right=None
@@ -26,18 +26,19 @@ class Solution:
         res=[]
         self.right_dfs(root, 0, res)
         return res
+
 if __name__=="__main__":
     sol=Solution()
-    root=Node(1)
-    root.left=Node(2)
-    root.left.left=Node(4)
-    root.left.right=Node(10)
-    root.left.left.right=Node(5)
-    root.left.left.right.right=Node(6)
-    root.right=Node(3)
-    root.right.left=Node(9)
-    root.right.right=Node(10)
+    root=TreeNode(1)
+    root.left=TreeNode(2)
+    root.left.left=TreeNode(4)
+    root.left.right=TreeNode(10)
+    root.left.left.right=TreeNode(5)
+    root.left.left.right.right=TreeNode(6)
+    root.right=TreeNode(3)
+    root.right.left=TreeNode(9)
+    root.right.right=TreeNode(10)
     r_view=sol.right_view(root)
     l_view=sol.left_view(root)
-    print("Right view:", *r_view)
-    print("Left view:", *l_view)
+    print("Right_view: ", *r_view)
+    print("Left_view: ", *l_view)

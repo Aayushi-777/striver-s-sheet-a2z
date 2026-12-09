@@ -1,30 +1,22 @@
-from collections import deque
-class Node:
+class TreeNode:
     def __init__(self, data):
         self.data=data
         self.right=None
         self.left=None
 class Solution:
     def max_depth(self, root):
-        level=0
-        q=deque([root])
-        while q:
-            for i in range(len(q)):
-                node=q.popleft()
-                if node.left:
-                    q.append(node.left)
-                if node.right:
-                    q.append(node.right)
-            level+=1
-        return level
+        if root is None:
+            return 0
+        left=self.max_depth(root.left)
+        right=self.max_depth(root.right)
+        return 1+max(left, right)
+
 if __name__=="__main__":
     sol=Solution()
-    root=Node(1)
-    root.left=Node(2)
-    root.right=Node(3)
-    root.left.left=Node(4)
-    root.left.right=Node(5)
-    root.left.right.right=Node(6)
-    root.left.right.right.right=Node(7)
-    res=sol.max_depth(root)
-    print(res)
+    root = TreeNode(1)
+    root.left = TreeNode(2)
+    root.right = TreeNode(3)
+    root.left.left = TreeNode(4)
+    root.left.right = TreeNode(5)
+    root.left.left.left = TreeNode(6)
+    print(sol.max_depth(root))
