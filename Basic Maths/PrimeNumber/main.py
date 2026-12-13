@@ -12,5 +12,5 @@ class Solution:
             print(f"The number {n} is not a prime number.")
 if __name__=="__main__":
     sol=Solution()
-    n=1483
+    n=17
     sol.is_prime(n)
