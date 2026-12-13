@@ -1,33 +1,34 @@
 class Solution:
-    def merge(self, arr, low, mid, high):
-        temp=[]
-        left, right=low, mid+1
-        while left<=mid and right<=high:
-            if arr[left]<=arr[right]:
-                temp.append(arr[left])
-                left+=1
+    def merge_sort(self, arr):
+        if len(arr)<=1:
+            return arr
+        mid=len(arr)//2
+        left=self.merge_sort(arr[:mid])
+        right=self.merge_sort(arr[mid:])
+        return self.merge(left, right)
+    def merge(self, left, right):
+        i=0
+        j=0
+        res=[]
+        while i<len(left) and j<len(right):
+            if left[i]<right[j]:
+                res.append(left[i])
+                i+=1
             else:
-                temp.append(arr[right])
-                right+=1
-        while left<=mid:
-            temp.append(arr[left])
-            left+=1
-        while right<=high:
-            temp.append(arr[right])
-            right+=1
-        for i in range(low, high+1):
-            arr[i]=temp[i-low]
-    def merge_sort(self, arr, low, high):
-        if low>=high:
-            return
-        mid=(low+high)//2
-        self.merge_sort(arr, low, mid)
-        self.merge_sort(arr, mid+1, high)
-        self.merge(arr, low, mid, high)
+                res.append(right[j])
+                j+=1
+        while i<len(left):
+            res.append(left[i])
+            i+=1
+        while j<len(right):
+            res.append(right[j])
+            j+=1
+        return res     
+
 if __name__=="__main__":
     sol=Solution()
     arr=[5, 10, 65, 75, 45, 35, 67]
-    sol.merge_sort(arr, 0, len(arr)-1)
+    arr=sol.merge_sort(arr)
     print("After merge sort:")
     print(*arr)
 
